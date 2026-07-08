@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Invoice</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#fff;
+            padding:15px;
+        }
+
+        .invoice{
+            width:1000px;
+            margin:auto;
+            border:2px solid #000;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        td,th{
+            border:1px solid #000;
+            padding:4px 6px;
+            vertical-align:top;
+
+        }
+
+        .no-border{
+            border:none !important;
+        }
+
+        .header{
+            text-align:center;
+            padding:10px;
+        }
+
+        .header h1{
+            font-size:20px;
+            margin-top:2px;
+        }
+
+        .header h2{
+            font-size:16px;
+            text-decoration:underline;
+        }
+
+        .small{
+            font-size:12px;
+        }
+
+        .bold{
+            font-weight:bold;
+        }
+
+        .right{
+            text-align:right;
+        }
+
+        .center{
+            text-align:center;
+        }
+
+        .address{
+            min-height:105px;
+        }
+
+        .items th{
+            background:#f5f5f5;
+        }
+
+        .items td{
+            height:180px;
+        }
+
+        .amount-box{
+            width:140px;
+        }
+
+        .tax-table{
+            font-size:11px;
+        }
+
+        .footer-sign{
+            height:105px;
+            position:relative;
+        }
+
+        .signatory{
+            position:absolute;
+            bottom:5px;
+            right:10px;
+            font-weight:bold;
+        }
+
+        .terms{
+            font-size:12px;
+            line-height:1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="invoice">
+
+    <!-- Top Header -->
+    <table>
+        <tr>
+            <td class="bold no-border">GSTIN : 05DRFPA2685N1ZK</td>
+            <td class="right no-border"><i>Original Copy</i></td>
+        </tr>
+    </table>
+
+    <div class="header">
+        <h2>INVOICE</h2>
+        <h1>SWASTIK TECHNOLOGY AND SERVICES</h1>
+        <div>138 A, IQBALPUR ROAD, BEHEDEKI SAIDABAD, JHABRERA,</div>
+        <div>DISTT. HARIDWAR, (UTTARAKHAND) 247668</div>
+        <div>GSTIN/UIN : 05DRFPA2685N1ZK</div>
+        <div>STATE NAME : UTTARAKHAND, CODE : 05</div>
+    </div>
+
+    <!-- Invoice Details -->
+    <table>
+        <tr>
+            <td width="50%">
+                <table>
+                    <tr><td class="no-border">Invoice No.</td><td class="no-border">:</td><td contenteditable="true" class="no-border">#</td></tr>
+                    <tr><td class="no-border">Dated</td><td class="no-border">:</td><td  contenteditable="true" class="no-border">DD-MM-YYYY</td></tr>
+                    <tr><td class="no-border">Place of Supply</td><td class="no-border">:</td><td class="no-border" contenteditable="true">NA</td></tr>
+                    <tr><td class="no-border">Reverse Charge</td><td class="no-border">:</td><td contenteditable="true"  class="no-border">NA</td></tr>
+                    <tr><td class="no-border">GR/RR No.</td><td class="no-border">:</td><td  contenteditable="true" class="no-border">NA</td></tr>
+                </table>
+            </td>
+
+            <td width="50%">
+                <table>
+                    <tr><td class="no-border">Transport</td><td class="no-border">:</td><td contenteditable="true" class="no-border">NA</td></tr>
+                    <tr><td class="no-border">Vehicle No.</td><td class="no-border">:</td><td contenteditable="true" class="no-border">NA</td></tr>
+                    <tr><td class="no-border">Station</td><td class="no-border">:</td><td contenteditable="true" class="no-border">NA</td></tr>
+                    <tr><td class="no-border">E-Way Bill No.</td><td class="no-border">:</td><td contenteditable="true" class="no-border">NA</td></tr>
+                </table>
+            </td>
+        </tr>
+
+        <tr>
+            <td class="address" contenteditable="true">
+                <strong><i>Billed to :</i></strong><br>
+                ADLER WOOD INDIA PRIVATE LIMITED<br>
+                ADLER WOOD INDIA PRIVATE LIMITED<br>
+                S.A.S. NAGAR, TEHSIL DERA BASSI<br>
+                VILLAGE SEEHPUR, SAS NAGAR, Punjab<br>
+                140501<br>
+                GSTIN / UIN : 03AAPCA9865M1ZX
+            </td>
+
+            <td class="address" contenteditable="true">
+                <strong><i>Shipped to :</i></strong><br>
+                ADLER WOOD INDIA PRIVATE LIMITED<br>
+                ADLER WOOD INDIA PRIVATE LIMITED<br>
+                S.A.S. NAGAR, TEHSIL DERA BASSI<br>
+                VILLAGE SEEHPUR, SAS NAGAR, Punjab<br>
+                140501<br>
+                GSTIN / UIN : 03AAPCA9865M1ZX
+            </td>
+        </tr>
+    </table>
+    <table>
+        <tr><td style="height:25px;"></td></tr>
+    </table>
+
+    <!-- Items -->
+    <table class="items">
+        <thead>
+        <tr>
+            <th width="5%">S.N.</th>
+            <th width="50%">Description of Goods</th>
+            <th width="5%">HSN/SAC</th>
+            <th width="5%">Qty.</th>
+            <th width="5%">Rate</th>
+            <th width="5%">per</th>
+            <th width="20%">Amount</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr>
+            <td class="center" contenteditable="true">1.</td>
+            <td contenteditable="true" ><b>AGILENT HPLC AMC 1260 INFINITY <br>
+                <p style="text-align: right; margin-top: 100px">CGST 9% <br>SGST 9%</p></b>
+            </td>
+            <td class="center" contenteditable="true">1234</td>
+
+            <td class="center"><b><input class="center no-border" type="number" id="qty1" value="2" oninput="calculateInvoice()">
+                <input class="center no-border" type="number" id="qty2" value="" oninput="calculateInvoice()">
+                <input class="center no-border" type="number" id="qty3" value="" oninput="calculateInvoice()">
+            </b>
+
+            <td class="center">
+                <input class="center no-border" type="number" id="rate1" value="35000" oninput="calculateInvoice()">
+                <input class="center no-border" type="number" id="rate2" value="" oninput="calculateInvoice()">
+                <input class="center no-border" type="number" id="rate3" value="" oninput="calculateInvoice()">
+
+            </td>
+            <td class="center" contenteditable="true">Nos</td>
+            <td class="center"  contenteditable="true">
+                <!--                <input class="center no-border" type="number" id="amount1">-->
+                <!--                <input class="center no-border" type="number" id="amount2">-->
+                <!--                <input class="center no-border" type="number" id="amount3">-->
+                <p id="amount1"><br>
+                <p id="amount2"><br>
+                <p id="amount3"><br>
+                <p style="text-align: right; margin-top: 100px"><p id="cgst"> <br><p id="sgst"></p></td>
+        </tr>
+
+        </tbody>
+    </table>
+
+    <!-- Totals -->
+    <table>
+        <tr>
+            <td class="center" width="85%">
+                TOTAL TAX AMOUNT<br>
+                <i>Add : Rounded Off (+/-)</i>
+            </td>
+
+            <td  contenteditable="true" class="amount-box right" width="15%">
+                <i><p class="center no-border" id="taxableAmount"> </i><br>
+                <p class="center no-border" id="roundoff">
+            </td>
+        </tr>
+
+        <tr>
+            <td  contenteditable="true" class="center" width="85%">
+                <div class="center" style="font-weight: bold; font-size: 16px">Grand Total</div><div class="right" style="margin-top: -18px;font-weight: bold; font-size: 16px"> 2 Nos</div>
+            </td>
+
+            <td class="right" width="15%">
+                <p class="center no-border" id="grandtotal" style="font-weight: bold; font-size: 16px"><br>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Tax Summary -->
+    <table class="tax-table">
+        <tr>
+            <th>Tax Rate</th>
+            <th>Taxable Amt.</th>
+            <!--            <th>IGST Amt.</th>-->
+            <th>CGST</th>
+            <th>SGST</th>
+            <th>Total Tax</th>
+        </tr>
+
+        <tr>
+            <td class="center">Exempt</td>
+            <td class="center"><p class="no-border center" id="_amount"></td>
+            <!--            <td >0.00</td>-->
+            <td class="center"><p class="no-border center" id="_cgst"></td>
+            <td class="center"><p class="no-border center" id="_sgst"></td>
+            <td class="center"><p class="no-border center" id="_totaltax"></td>
+        </tr>
+    </table>
+
+    <!-- Amount in Words -->
+    <table>
+        <tr>
+            <td contenteditable="true" >
+                <p id="toWord">
+            </td>
+            <!--                    Rupees EIGHTY TWO THOUSAND SIX HUNDRED ONLY-->
+            </td>
+        </tr>
+    </table>
+    <table>
+        <tr><td style="height:25px;"></td></tr>
+    </table>
+
+    <!-- Bank Details -->
+    <table>
+        <tr>
+
+            <td><strong>Bank Details :</strong>
+                <table style="margin-left: 250px; width: 60%">
+                    <tr><td class="no-border">A/c Holder's Name</td><td class="no-border">:</td><td class="no-border">SWASTIK TECHNOLOGY AND SERVICES</td></tr>
+                    <tr><td class="no-border">Bank Name</td><td class="no-border">:</td><td class="no-border">SBI BANK</td></tr>
+                    <tr><td class="no-border">A/c No.</td><td class="no-border">:</td><td class="no-border">45097188734</td></tr>
+                    <tr><td class="no-border">Branch & IFS Code</td><td class="no-border">:</td><td class="no-border">IQBALPUR KAMELPUR & SBIN0013435</td></tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Footer -->
+    <table>
+        <tr>
+            <td width="45%" class="terms">
+                <strong><u>Terms & Conditions</u></strong><br>
+                E.& O.E.<br>
+                1. Goods once sold will not be taken back.<br>
+                2. Interest @ 18% p.a. will be charged if the payment
+                is not made within the stipulated time.<br>
+                3. Subject to 'Haridwar' Jurisdiction only.
+            </td>
+
+            <td width="55%" class="footer-sign">
+                <strong>Receiver's Signature :</strong>
+
+                <div style="text-align:center;margin-top:30px;">
+                    <strong>SWASTIK TECHNOLOGY AND SERVICES</strong>
+                </div>
+
+                <div class="signatory">
+                    Authorised signatory
+                </div>
+            </td>
+        </tr>
+    </table>
+
+</div>
+<script>
+    function numberToWords(num) {
+
+        const a = [
+            '', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN',
+            'EIGHT', 'NINE', 'TEN', 'ELEVEN', 'TWELVE', 'THIRTEEN',
+            'FOURTEEN', 'FIFTEEN', 'SIXTEEN', 'SEVENTEEN', 'EIGHTEEN',
+            'NINETEEN'
+        ];
+
+        const b = [
+            '', '', 'TWENTY', 'THIRTY', 'FORTY', 'FIFTY',
+            'SIXTY', 'SEVENTY', 'EIGHTY', 'NINETY'
+        ];
+
+
+        function inWords(n) {
+            if (n < 20) return a[n];
+            if (n < 100) return b[Math.floor(n / 10)] + (n % 10 ? ' ' + a[n % 10] : '');
+            if (n < 1000)
+                return a[Math.floor(n / 100)] + ' HUNDRED' +
+                    (n % 100 ? ' ' + inWords(n % 100) : '');
+            if (n < 100000)
+                return inWords(Math.floor(n / 1000)) + ' THOUSAND' +
+                    (n % 1000 ? ' ' + inWords(n % 1000) : '');
+            if (n < 10000000)
+                return inWords(Math.floor(n / 100000)) + ' LAKH' +
+                    (n % 100000 ? ' ' + inWords(n % 100000) : '');
+
+            return inWords(Math.floor(n / 10000000)) + ' CRORE' +
+                (n % 10000000 ? ' ' + inWords(n % 10000000) : '');
+        }
+
+        return inWords(num);
+    }
+
+
+    function calculateInvoice() {
+
+        // Get values
+        let qty1 = parseFloat(document.getElementById("qty1").value) || 0;
+        let rate1 = parseFloat(document.getElementById("rate1").value) || 0;
+
+        let qty2 = parseFloat(document.getElementById("qty2").value) || 0;
+        let rate2 = parseFloat(document.getElementById("rate2").value) || 0;
+
+        let qty3 = parseFloat(document.getElementById("qty3").value) || 0;
+        let rate3 = parseFloat(document.getElementById("rate3").value) || 0;
+
+        // Amount
+        let amount1 = qty1 * rate1;
+        let amount2 = qty2 * rate2;
+        let amount3 = qty3 * rate3;
+        let taxableAmount = amount1 + amount2 + amount3;
+
+        // GST
+        let cgst = taxableAmount * 0.09;
+        let sgst = taxableAmount * 0.09;
+
+        // Total Tax
+        let totalTax = cgst + sgst;
+
+        // Grand Total
+        let grandTotal = taxableAmount + totalTax;
+
+        // Round Off
+        let roundedTotal = Math.round(grandTotal);
+        let roundOff = roundedTotal - grandTotal;
+
+        // Final Total
+        let finalTotal = grandTotal + roundOff;
+        let toWord = numberToWords(finalTotal) + " RUPEES ONLY";
+
+        // Display values
+        document.getElementById("_amount").textContent = taxableAmount.toFixed(2);
+        document.getElementById("_cgst").textContent = cgst.toFixed(2);
+        document.getElementById("_sgst").textContent = sgst.toFixed(2);
+        document.getElementById("_totaltax").textContent = totalTax.toFixed(2);
+        //
+        document.getElementById("amount1").textContent = amount1.toFixed(2);
+        if (amount2>0) {
+            document.getElementById("amount2").textContent = amount2.toFixed(2);
+        } else {
+            document.getElementById("amount2").textContent = '';
+        }
+        if (amount3>0) {
+            document.getElementById("amount3").textContent = amount3.toFixed(2);
+        } else {
+            document.getElementById("amount3").textContent = '';
+        }
+
+
+        document.getElementById("cgst").textContent = cgst.toFixed(2);
+        document.getElementById("sgst").textContent = sgst.toFixed(2);
+        document.getElementById("taxableAmount").textContent = totalTax.toFixed(2);
+        document.getElementById("roundoff").textContent = roundOff.toFixed(2);
+        document.getElementById("grandtotal").textContent = finalTotal.toFixed(2);
+        document.getElementById("toWord").textContent = toWord;
+    }
+</script>
+</body>
+</html>
