@@ -242,7 +242,7 @@
 
         <tr>
             <td  contenteditable="true" class="center" width="85%">
-                <div class="center" style="font-weight: bold; font-size: 16px">Grand Total</div><div class="right" style="margin-top: -18px;font-weight: bold; font-size: 16px"> 2 Nos</div>
+                <div class="center" style="font-weight: bold; font-size: 16px; margin-bottom: -20px;">Grand Total</div><div class="right" style="margin-right: 20px;">Qty. -</div><div class="right" style="margin-top: -18px;font-weight: bold; font-size: 16px" id="qty"> 2 </div>
             </td>
 
             <td class="right" width="15%">
@@ -379,6 +379,7 @@
         let qty3 = parseFloat(document.getElementById("qty3").value) || 0;
         let rate3 = parseFloat(document.getElementById("rate3").value) || 0;
 
+        let qty = qty1+qty2+qty3
         // Amount
         let amount1 = qty1 * rate1;
         let amount2 = qty2 * rate2;
@@ -430,6 +431,7 @@
         document.getElementById("roundoff").textContent = roundOff.toFixed(2);
         document.getElementById("grandtotal").textContent = finalTotal.toFixed(2);
         document.getElementById("toWord").textContent = toWord;
+        document.getElementById("qty").textContent = qty;
     }
 </script>
 </body>
