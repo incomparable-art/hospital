@@ -122,7 +122,7 @@
     </table>
 
     <div class="header">
-        <h2>INVOICE</h2>
+        <h2>TAX INVOICE</h2>
         <h1>SWASTIK TECHNOLOGY AND SERVICES</h1>
         <div>138 A, IQBALPUR ROAD, BEHEDEKI SAIDABAD, JHABRERA,</div>
         <div>DISTT. HARIDWAR, (UTTARAKHAND) 247668</div>
@@ -197,7 +197,7 @@
         <tr>
             <td class="center" contenteditable="true">1.</td>
             <td contenteditable="true" ><b>AGILENT HPLC AMC 1260 INFINITY <br>
-                <p style="text-align: right; margin-top: 100px">CGST 9% <br>SGST 9%</p></b>
+                <p style="text-align: right; margin-top: 100px">CGST 9% <br>SGST 9% <br>IGST 9%</p></b>
             </td>
             <td class="center" contenteditable="true">1234</td>
 
@@ -220,7 +220,7 @@
                 <p id="amount1"><br>
                 <p id="amount2"><br>
                 <p id="amount3"><br>
-                <p style="text-align: right; margin-top: 100px"><p id="cgst"> <br><p id="sgst"></p></td>
+                <p style="text-align: right; margin-top: 100px"><p id="cgst"> <br><p id="sgst"></p> <p id="_igst"></p></td>
         </tr>
 
         </tbody>
@@ -259,15 +259,17 @@
             <!--            <th>IGST Amt.</th>-->
             <th>CGST</th>
             <th>SGST</th>
+            <th>IGST</th>
             <th>Total Tax</th>
         </tr>
 
         <tr>
-            <td class="center">Exempt</td>
-            <td class="center"><p class="no-border center" id="_amount"></td>
+            <td class="center">18%</td>
+            <td class="center" contenteditable="true" ><p class="no-border center" id="_amount"></td>
             <!--            <td >0.00</td>-->
-            <td class="center"><p class="no-border center" id="_cgst"></td>
-            <td class="center"><p class="no-border center" id="_sgst"></td>
+            <td class="center" contenteditable="true" ><p class="no-border center" id="_cgst"></td>
+            <td class="center" contenteditable="true" ><p class="no-border center" id="_sgst"></td>
+            <td class="center" contenteditable="true" ><p class="no-border center" id="igst"></td>
             <td class="center"><p class="no-border center" id="_totaltax"></td>
         </tr>
     </table>
@@ -406,6 +408,8 @@
         document.getElementById("_cgst").textContent = cgst.toFixed(2);
         document.getElementById("_sgst").textContent = sgst.toFixed(2);
         document.getElementById("_totaltax").textContent = totalTax.toFixed(2);
+        document.getElementById("_igst").textContent = totalTax.toFixed(2);
+        document.getElementById("igst").textContent = totalTax.toFixed(2);
         //
         document.getElementById("amount1").textContent = amount1.toFixed(2);
         if (amount2>0) {
