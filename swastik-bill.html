@@ -391,17 +391,17 @@
                     <tr><td class="no-border">Dated</td><td class="no-border">:</td><td  id="date1" class="no-border" contenteditable="true">DD-MM-YYYY</td></tr>
                     <tr><td class="no-border">Place of Supply</td><td class="no-border">:</td><td class="no-border" id="place1" contenteditable="true"></td></tr>
                     <tr><td class="no-border">Reverse Charge</td><td class="no-border">:</td><td id="reverse1"  class="no-border" contenteditable="true"></td></tr>
-                    <tr><td class="no-border">GR/RR No.</td><td class="no-border">:</td><td  id="gr1" class="no-border" contenteditable="true"></td></tr>
+                    <tr><td class="no-border">P.O. No.</td><td class="no-border" contenteditable="true">:</td><td id="po_no1" class="no-border" contenteditable="true"></td></tr>
                 </table>
             </td>
 
             <td width="50%">
                 <table>
+                    <tr><td class="no-border">GR/RR No.</td><td class="no-border">:</td><td  id="gr1" class="no-border" contenteditable="true"></td></tr>
                     <tr><td class="no-border">Transport</td><td class="no-border">:</td><td id="transport1" class="no-border" contenteditable="true"></td></tr>
                     <tr><td class="no-border">Vehicle No.</td><td class="no-border">:</td><td id="vehicle1" class="no-border" contenteditable="true"></td></tr>
-                    <tr><td class="no-border">Station</td><td class="no-border">:</td><td id="station1" class="no-border" contenteditable="true"></td></tr>
+<!--                    <tr><td class="no-border">Station</td><td class="no-border">:</td><td id="station1" class="no-border" contenteditable="true"></td></tr>-->
                     <tr><td class="no-border">E-Way Bill No.</td><td class="no-border" contenteditable="true">:</td><td id="bill1" class="no-border" contenteditable="true"></td></tr>
-                    <tr><td class="no-border">P.O. No.</td><td class="no-border" contenteditable="true">:</td><td id="po_no1" class="no-border" contenteditable="true"></td></tr>
                     <tr><td class="no-border">P.O. Date</td><td class="no-border" contenteditable="true">:</td><td id="po_date1" class="no-border" contenteditable="true"></td></tr>
                 </table>
             </td>
@@ -621,12 +621,18 @@
             ? new Date(dateValue).toLocaleDateString('en-GB') // DD/MM/YYYY
             : 'NA';
 
+        let podateValue = document.getElementById("po_date").value;
+
+        let podate = podateValue
+            ? new Date(podateValue).toLocaleDateString('en-GB') // DD/MM/YYYY
+            : 'NA';
+
         let place = String(document.getElementById("place").value) || 'NA';
         let reverse = String(document.getElementById("reverse").value) || 'NA';
         let gr = String(document.getElementById("gr").value) || 'NA';
         let vehicle = String(document.getElementById("vehicle").value) || 'NA';
         let transport = String(document.getElementById("transport").value) || 'NA';
-        let station = String(document.getElementById("station").value) || 'NA';
+        // let station = String(document.getElementById("station").value) || 'NA';
         let bill = String(document.getElementById("bill").value) || 'NA';
         let po_no = String(document.getElementById("po_no").value) || 'NA';
         let po_date = String(document.getElementById("po_date").value) || 'NA';
@@ -639,10 +645,10 @@
         document.getElementById("gr1").textContent = gr;
         document.getElementById("vehicle1").textContent = vehicle;
         document.getElementById("transport1").textContent = transport;
-        document.getElementById("station1").textContent = station;
+        // document.getElementById("station1").textContent = station;
         document.getElementById("bill1").textContent = bill;
         document.getElementById("po_no1").textContent = po_no;
-        document.getElementById("po_date1").textContent = po_date;
+        document.getElementById("po_date1").textContent = podate;
 
     }
 
