@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Service Event Summary - Swastik Technology and Services</title>
+    <style>
+        :root {
+            --font-family: 'Segoe UI', Arial, sans-serif;
+            --text-color: #1a1a1a;
+            --border-color: #333333;
+            --light-border: #999999;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--text-color);
+            background-color: #f4f4f5;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .form-container {
+            position: relative;
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 850px;
+            padding: 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e0e0e0;
+            overflow: hidden;
+        }
+
+        /* Watermark Layer */
+        .watermark {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 440px;
+            max-width: 75%;
+            opacity: 0.10; /* Adjust transparency (0.05 - 0.18) as needed */
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+            text-align: center;
+        }
+
+        .watermark img {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .watermark-text {
+            margin-top: 8px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #1a1a1a;
+            text-transform: uppercase;
+            line-height: 1.1;
+        }
+
+        .watermark-text .wm-main {
+            font-size: 38px;
+            display: block;
+        }
+
+        .watermark-text .wm-sub {
+            font-size: 14px;
+            display: block;
+            letter-spacing: 3px;
+        }
+
+        /* Keep form content above watermark */
+        .form-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header Styling */
+        header {
+            margin-bottom: 20px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-logo {
+            width: 65px;
+            height: auto;
+            flex-shrink: 0;
+        }
+
+        .company-name {
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .company-address {
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1.4;
+            color: #333;
+        }
+
+        .summary-title-box {
+            border: 1px solid var(--border-color);
+            text-align: center;
+            padding: 8px;
+            margin-top: 15px;
+            margin-bottom: 22px;
+            font-weight: bold;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Form Fields Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 8px;
+            margin-bottom: 12px;
+        }
+
+        .form-field {
+            display: flex;
+            align-items: flex-end;
+            margin-bottom: 4px;
+            font-size: 12px;
+        }
+
+        .form-field label {
+            white-space: nowrap;
+            padding-right: 5px;
+            font-weight: 600;
+        }
+
+        .form-field input[type="text"] {
+            flex-grow: 1;
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 12px;
+            padding: 2px 4px 1px 4px;
+            background: transparent;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .multi-line {
+            flex-grow: 1;
+            border-bottom: 1px solid var(--border-color);
+            height: 19px;
+            margin-top: 2px;
+        }
+
+        /* Special split field (Hours) */
+        .split-field {
+            display: flex;
+            align-items: flex-end;
+            width: 100%;
+        }
+
+        .split-field .sub-input {
+            display: flex;
+            align-items: flex-end;
+            flex: 1;
+        }
+
+        .split-field span.separator {
+            padding: 0 6px;
+            font-weight: normal;
+        }
+
+        /* Full Width Sections */
+        .full-width-section {
+            margin-top: 12px;
+            font-size: 12px;
+        }
+
+        .full-width-section label {
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 2px;
+        }
+
+        .full-width-section .line-input {
+            border-bottom: 1px solid var(--border-color);
+            height: 20px;
+            width: 100%;
+            margin-bottom: 4px;
+        }
+
+        .inline-field {
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .inline-field input[type="text"] {
+            flex-grow: 1;
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            padding: 2px 4px 1px 4px;
+            outline: none;
+            font-size: 12px;
+            background: transparent;
+        }
+
+        /* Customer Feedback Section */
+        .feedback-section {
+            margin-top: 20px;
+            font-size: 11.5px;
+        }
+
+        .section-heading {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 12.5px;
+        }
+
+        .feedback-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .feedback-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 0;
+            border-bottom: 1px dashed #e5e5e5;
+        }
+
+        .feedback-item:last-child {
+            border-bottom: none;
+        }
+
+        .feedback-text {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .feedback-bullet {
+            margin-right: 8px;
+        }
+
+        .feedback-options {
+            display: flex;
+            gap: 15px;
+            white-space: nowrap;
+        }
+
+        .option-group {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .option-group input[type="checkbox"] {
+            width: 13px;
+            height: 13px;
+            cursor: pointer;
+            accent-color: #333;
+        }
+
+        /* Table Styling */
+        .table-section {
+            margin-top: 22px;
+        }
+
+        .table-section .table-title {
+            font-weight: 700;
+            font-size: 12.5px;
+            margin-bottom: 6px;
+        }
+
+        table.parts-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        table.parts-table th,
+        table.parts-table td {
+            border: 1px solid var(--border-color);
+            padding: 6px 10px;
+            text-align: left;
+            background-color: transparent;
+        }
+
+        table.parts-table th {
+            font-weight: 600;
+            text-align: center;
+            background-color: rgba(251, 251, 251, 0.85);
+        }
+
+        table.parts-table td {
+            height: 24px;
+        }
+
+        table.parts-table td input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 12px;
+            font-family: inherit;
+        }
+
+        /* Signature Section */
+        .signature-section {
+            margin-top: 35px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .sig-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .sig-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            font-size: 11px;
+        }
+
+        .sig-line {
+            border-bottom: 1px solid var(--border-color);
+            height: 20px;
+            margin-bottom: 4px;
+        }
+
+        .sig-label {
+            text-align: left;
+            font-size: 11px;
+            color: #222;
+        }
+
+        .sig-col.date-col {
+            max-width: 160px;
+        }
+
+        .auto-line {
+            flex-grow: 1;
+            width: 100%;
+            border: none;
+            outline: none;
+            resize: none;
+            overflow: hidden;
+            background-color: transparent;
+            font-family: inherit;
+            font-size: 12px;
+            line-height: 20px; /* Ek line ki height */
+            min-height: 20px;
+            padding: 0 4px;
+            /* Ye automatically har line ke neeche underline banayega */
+            background-image: repeating-linear-gradient(
+                    to bottom,
+                    transparent,
+                    transparent 19px,
+                    #333333 19px,
+                    #333333 20px
+            );
+        }
+
+        /* Print Optimization */
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .form-container {
+                box-shadow: none;
+                border: none;
+                padding: 20px;
+                width: 100%;
+                max-width: 100%;
+            }
+            .watermark {
+                opacity: 0.12 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            input[type="text"] {
+                border-bottom: 1px solid #000 !important;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <!-- Watermark Background -->
+    <div class="watermark">
+        <img src="logo.png" alt="Swastik Technology and Services Watermark">
+        <div class="watermark-text">
+            <span class="wm-main">Swastik</span>
+            <span class="wm-sub">Technology &amp; Services</span>
+        </div>
+    </div>
+
+    <div class="form-content">
+        <!-- Header -->
+        <header>
+            <div class="header-top">
+                <img src="logo.png" alt="Swastik Logo" class="header-logo">
+                <div>
+                    <div class="company-name">Swastik Technology and Services</div>
+                    <div class="company-address">
+                        NEAR PUNJAB NATIONAL BANK IQBALPUR ROORKEE<br>
+                        DISTRICT-HARIDWAR (UTTARAKHAND) PIN CODE-247668
+                    </div>
+                </div>
+            </div>
+            <div class="summary-title-box">
+                Customer Service Event Summary
+            </div>
+        </header>
+
+        <!-- Main Form Fields -->
+        <form>
+            <div class="form-grid">
+                <!-- Column 1 -->
+                <div>
+                    <div class="form-field">
+                        <label for="service_order">Service Order Number:</label>
+                        <input type="text" id="service_order" name="service_order">
+                    </div>
+                    <div class="form-field">
+                        <label for="customer_name">Customer Name:</label>
+                        <input type="text" id="customer_name" name="customer_name">
+                    </div>
+                    <!--                    <div class="form-field">-->
+                    <!--                        <label for="address_1">Address:</label>-->
+                    <!--                        <input type="text" id="address_1" name="address_1">-->
+                    <!--                    </div>-->
+                    <!--                    <div class="multi-line"></div>-->
+                    <!--                    <div class="multi-line" style="margin-bottom: 10px;"></div>-->
+                    <div class="form-field" style="align-items: flex-start;">
+                        <label for="address_1" style="line-height: 20px;">Address:</label>
+                        <textarea id="address_1" name="address_1" class="auto-line" rows="1" oninput="autoGrow(this)"></textarea>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="product_num">Product Number:</label>
+                        <input type="text" id="product_num" name="product_num">
+                    </div>
+                    <div class="form-field">
+                        <label for="product_desc">Product Description:</label>
+                        <input type="text" id="product_desc" name="product_desc">
+                    </div>
+                    <div class="form-field">
+                        <label for="serial_num">Product Serial Number:</label>
+                        <input type="text" id="serial_num" name="serial_num">
+                    </div>
+                    <div class="form-field">
+                        <div class="split-field">
+                            <div class="sub-input">
+                                <label for="std_hours">Standard Hours:</label>
+                                <input type="text" id="std_hours" name="std_hours">
+                            </div>
+                            <span class="separator">/</span>
+                            <div class="sub-input">
+                                <label for="travel_hours">Travel Hours:</label>
+                                <input type="text" id="travel_hours" name="travel_hours">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label for="start_datetime">Service Start Date / Time:</label>
+                        <input type="text" id="start_datetime" name="start_datetime">
+                    </div>
+                </div>
+
+                <!-- Column 2 -->
+                <div>
+                    <div class="form-field">
+                        <label for="instrument_id">Instrument ID Number:</label>
+                        <input type="text" id="instrument_id" name="instrument_id">
+                    </div>
+                    <div class="form-field">
+                        <label for="customer_contact">Customer Contact:</label>
+                        <input type="text" id="customer_contact" name="customer_contact">
+                    </div>
+                    <div class="form-field">
+                        <label for="designation">Designation:</label>
+                        <input type="text" id="designation" name="designation">
+                    </div>
+                    <div class="form-field">
+                        <label for="telephone">Telephone:</label>
+                        <input type="text" id="telephone" name="telephone">
+                    </div>
+                    <div class="form-field" style="margin-bottom: 30px;">
+                        <label for="email">E-mail Address:</label>
+                        <input type="text" id="email" name="email">
+                    </div>
+
+                    <div class="form-field">
+                        <label for="sales_order">Sales Order Number:</label>
+                        <input type="text" id="sales_order" name="sales_order">
+                    </div>
+                    <div class="form-field">
+                        <label for="purchase_order">Purchase Order Number:</label>
+                        <input type="text" id="purchase_order" name="purchase_order">
+                    </div>
+                    <div class="form-field">
+                        <label for="request_date">Request Received Date:</label>
+                        <input type="text" id="request_date" name="request_date">
+                    </div>
+                    <div class="form-field">
+                        <label for="schedule_datetime">Schedule Date / Time:</label>
+                        <input type="text" id="schedule_datetime" name="schedule_datetime">
+                    </div>
+                    <div class="form-field">
+                        <label for="end_datetime">Service End Date / Time:</label>
+                        <input type="text" id="end_datetime" name="end_datetime">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Problem Description & Services Provided -->
+            <div class="full-width-section">
+                <div class="inline-field" style="align-items: flex-start;">
+                    <label for="problem_desc" style="line-height: 20px; white-space: nowrap; padding-right: 5px;">Problem Description:</label>
+                    <textarea id="problem_desc" name="problem_desc" class="auto-line" rows="1" oninput="autoGrow(this)"></textarea>
+                </div>
+            </div>
+            <!--            <div class="full-width-section">-->
+            <!--                <div class="inline-field">-->
+            <!--                    <label for="problem_desc">Problem Description:</label>-->
+            <!--                    <input type="text" id="problem_desc" name="problem_desc">-->
+            <!--                </div>-->
+            <!--            </div>-->
+
+            <!--            <div class="full-width-section" style="margin-top: 10px;">-->
+            <!--                <div class="inline-field">-->
+            <!--                    <label for="services_provided">Services Provided:</label>-->
+            <!--                    <input type="text" id="services_provided" name="services_provided">-->
+            <!--                </div>-->
+            <!--                <div class="line-input"></div>-->
+            <!--                <div class="line-input"></div>-->
+            <!--            </div>-->
+            <div class="full-width-section" style="margin-top: 10px;">
+                <div class="inline-field" style="align-items: flex-start;">
+                    <label for="services_provided" style="line-height: 20px; white-space: nowrap; padding-right: 5px;">Services Provided:</label>
+                    <textarea id="services_provided" name="services_provided" class="auto-line" rows="1" oninput="autoGrow(this)"></textarea>
+                </div>
+            </div>
+
+            <!-- Customer Feedback Section -->
+            <div class="feedback-section">
+                <div class="section-heading">Customer Feedback:</div>
+                <ul class="feedback-list">
+                    <li class="feedback-item">
+                        <div class="feedback-text">
+                            <span class="feedback-bullet">•</span>
+                            <span>Root cause of problem and preventive action explained to you by engineer?</span>
+                        </div>
+                        <div class="feedback-options">
+                            <div class="option-group"><span>Yes</span><input type="checkbox" name="root_cause" value="yes"></div>
+                            <div class="option-group"><span>No</span><input type="checkbox" name="root_cause" value="no"></div>
+                            <div class="option-group"><span>N/A</span><input type="checkbox" name="root_cause" value="na"></div>
+                        </div>
+                    </li>
+                    <li class="feedback-item">
+                        <div class="feedback-text">
+                            <span class="feedback-bullet">•</span>
+                            <span>Area left clean and tidy after job was completed?</span>
+                        </div>
+                        <div class="feedback-options">
+                            <div class="option-group"><span>Yes</span><input type="checkbox" name="area_clean" value="yes"></div>
+                            <div class="option-group"><span>No</span><input type="checkbox" name="area_clean" value="no"></div>
+                            <div class="option-group"><span>N/A</span><input type="checkbox" name="area_clean" value="na"></div>
+                        </div>
+                    </li>
+                    <li class="feedback-item">
+                        <div class="feedback-text">
+                            <span class="feedback-bullet">•</span>
+                            <span>Problem has been resolved to my satisfaction &amp; no further action needed.</span>
+                        </div>
+                        <div class="feedback-options">
+                            <div class="option-group"><span>Yes</span><input type="checkbox" name="resolved" value="yes"></div>
+                            <div class="option-group"><span>No</span><input type="checkbox" name="resolved" value="no"></div>
+                            <div class="option-group"><span>N/A</span><input type="checkbox" name="resolved" value="na"></div>
+                        </div>
+                    </li>
+                    <li class="feedback-item">
+                        <div class="feedback-text">
+                            <span class="feedback-bullet">•</span>
+                            <span>Customer acceptance for closure.</span>
+                        </div>
+                        <div class="feedback-options">
+                            <div class="option-group"><span>Yes</span><input type="checkbox" name="acceptance" value="yes"></div>
+                            <div class="option-group"><span>No</span><input type="checkbox" name="acceptance" value="no"></div>
+                            <div class="option-group"><span>N/A</span><input type="checkbox" name="acceptance" value="na"></div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Customer Comments -->
+            <div class="full-width-section" style="margin-top: 15px;">
+                <div class="inline-field">
+                    <label for="customer_comments">Customer Comments:</label>
+                    <input type="text" id="customer_comments" name="customer_comments">
+                </div>
+                <div class="line-input"></div>
+            </div>
+
+            <!-- Parts Table Section -->
+            <div class="table-section">
+                <div class="table-title">Part Used / Recommended</div>
+                <table class="parts-table">
+                    <thead>
+                    <tr>
+                        <th style="width: 15%;">Qty.</th>
+                        <th style="width: 25%;">Part Number</th>
+                        <th style="width: 45%;">Description</th>
+                        <th style="width: 15%;">Use Code</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><input type="text" name="qty_1"></td>
+                        <td><input type="text" name="part_num_1"></td>
+                        <td><input type="text" name="desc_1"></td>
+                        <td><input type="text" name="use_code_1"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" name="qty_2"></td>
+                        <td><input type="text" name="part_num_2"></td>
+                        <td><input type="text" name="desc_2"></td>
+                        <td><input type="text" name="use_code_2"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" name="qty_3"></td>
+                        <td><input type="text" name="part_num_3"></td>
+                        <td><input type="text" name="desc_3"></td>
+                        <td><input type="text" name="use_code_3"></td>
+                    </tr>
+                    <tr>
+                        <td><input type="text" name="qty_4"></td>
+                        <td><input type="text" name="part_num_4"></td>
+                        <td><input type="text" name="desc_4"></td>
+                        <td><input type="text" name="use_code_4"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Signatures Section -->
+            <div class="signature-section">
+                <!-- Row 1 -->
+                <div class="sig-row">
+                    <div class="sig-col">
+                        <div class="sig-line"></div>
+                        <div class="sig-label">Customer Engineer Name</div>
+                    </div>
+                    <div class="sig-col">
+                        <div class="sig-line"></div>
+                        <div class="sig-label">Customer Engineer Signature</div>
+                    </div>
+                    <div class="sig-col date-col">
+                        <div class="sig-line"></div>
+                        <div class="sig-label">Date</div>
+                    </div>
+                </div>
+
+                <!-- Row 2 -->
+                <div class="sig-row">
+                    <div class="sig-col">
+                        <div class="sig-line"></div>
+                        <div class="sig-label">Customer Name</div>
+                    </div>
+                    <div class="sig-col">
+                        <div class="sig-line"></div>
+                        <div class="sig-label">Customer Signature</div>
+                    </div>
+                    <div class="sig-col date-col">
+                        <div class="sig-line"></div>
+                        <div class="sig-label">Date</div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    function autoGrow(element) {
+        element.style.height = "20px"; // Reset height taaki text delete karne par wapas chhota ho sake
+        element.style.height = (element.scrollHeight) + "px";
+    }
+</script>
+
+</body>
+</html>
